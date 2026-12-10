@@ -1,0 +1,3 @@
+- insert:
+    - id: notruf-app
+      name: '@local/notruf-app'

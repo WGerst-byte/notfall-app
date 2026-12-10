@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Numéros d'urgence autrichiens",
+    "description": "Ajoute un panneau dans la barre latérale avec de grandes zones tactiles qui composent les numéros d'urgence autrichiens (112, 144, 122, 133, informations antipoison, médecins de garde) via des liens tel:, et sert sous /notruf/ une application autonome installable qui garde tous les numéros disponibles hors ligne. Ouvrez le panneau de la barre latérale et touchez une carte ; le bouton de l'en-tête ouvre l'application en plein écran, que le navigateur peut installer sur l'écran d'accueil. Les appels passent toujours par l'application téléphone de l'appareil et le plugin n'envoie aucune donnée."
+  }
+}

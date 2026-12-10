@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Emergency numbers Austria",
+    "description": "Adds a sidebar panel with large tap targets that dial Austria's emergency numbers (112, 144, 122, 133, poison information, doctors on call) through tel: links, and serves an installable standalone app at /notruf/ that keeps every number available offline. Open the sidebar panel and tap a card; its header button opens the full-screen app, which the browser can install on the home screen. Calls always start in the device's phone app, and the plugin sends no data.",
+    "detail": "docs/DETAIL.md"
+  }
+}

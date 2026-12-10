@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Números de emergência da Áustria",
+    "description": "Adiciona um painel na barra lateral com botões grandes que discam os números de emergência da Áustria (112, 144, 122, 133, informação toxicológica, médicos de serviço) por meio de links tel:, e serve em /notruf/ um aplicativo independente instalável que mantém todos os números disponíveis offline. Abra o painel da barra lateral e toque em um cartão; o botão do cabeçalho abre o aplicativo em tela cheia, que o navegador pode instalar na tela inicial. As chamadas sempre começam no aplicativo de telefone do dispositivo e o plugin não envia dados."
+  }
+}

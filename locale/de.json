@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Notruf Österreich",
+    "description": "Fügt der Seitenleiste ein Panel mit großen Notruf-Schaltflächen hinzu, die über tel:-Links die österreichischen Notrufnummern (112, 144, 122, 133, Vergiftungsinformation, Ärzte-Notdienst) wählen, und stellt unter /notruf/ eine installierbare Standalone-App bereit, die alle Nummern auch offline verfügbar hält. Panel in der Seitenleiste öffnen und auf eine Karte tippen; die Schaltfläche im Kopf öffnet die Vollbild-App, die der Browser zum Home-Bildschirm hinzufügen kann. Anrufe starten ausschließlich in der Telefon-App des Geräts, das Plugin überträgt keine Daten.",
+    "detail": "docs/DETAIL.de.md"
+  }
+}

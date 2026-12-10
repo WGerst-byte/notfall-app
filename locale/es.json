@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Números de emergencia de Austria",
+    "description": "Añade un panel en la barra lateral con botones grandes que marcan los números de emergencia de Austria (112, 144, 122, 133, información toxicológica, médicos de guardia) mediante enlaces tel:, y sirve en /notruf/ una aplicación independiente instalable que mantiene todos los números disponibles sin conexión. Abre el panel de la barra lateral y pulsa una tarjeta; el botón de la cabecera abre la aplicación a pantalla completa, que el navegador puede instalar en la pantalla de inicio. Las llamadas se inician siempre en la aplicación de teléfono del dispositivo y el plugin no envía datos."
+  }
+}
