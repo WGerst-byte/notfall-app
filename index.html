@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notruf Österreich</title>
+<meta name="description" content="Österreichische Notrufnummern mit einem Tippen anrufen: 112, 144, 122, 133, Giftnotruf und Ärzte-Notdienst.">
+<meta name="theme-color" content="#b3261e">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notruf">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root {
+  --bg: #eceff3;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #4b5563;
+  --border: #d5dae2;
+  --ring: #111827;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #1a1e25;
+    --text: #f4f6f9;
+    --muted: #aeb6c2;
+    --border: #2c333d;
+    --ring: #f4f6f9;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px) max(16px, env(safe-area-inset-left, 0px));
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 2px 0 0;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.sub {
+  margin: 8px 0 0;
+  max-width: 52ch;
+  font-size: 15px;
+  color: var(--muted);
+}
+.install {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.install:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #b3261e;
+  color: #ffffff;
+  text-decoration: none;
+}
+.alert:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.alert:active { background: #8f1c16; }
+.alert-text { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.alert-number {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 132px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.card:active { background: #e6e9ee; }
+@media (prefers-color-scheme: dark) {
+  .card:active { background: #232830; }
+}
+.card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #ffffff;
+}
+.name { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.number {
+  margin-top: auto;
+  font-size: clamp(28px, 8.5vw, 40px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.card[data-long] .number { font-size: clamp(22px, 6.2vw, 30px); }
+.hint { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.foot {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.foot p { margin: 0 0 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: background-color .15s ease, border-color .15s ease; }
+  @media (hover: hover) {
+    .card:hover { border-color: var(--muted); }
+    .alert:hover { background: #9c1f18; }
+  }
+}
+@media (forced-colors: active) {
+  .card, .alert, .chip { border: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Österreich</p>
+      <h1>Notruf</h1>
+      <p class="sub">Die wichtigsten Notrufnummern auf einen Blick. Tippen Sie auf eine Karte, um direkt anzurufen.</p>
+    </div>
+    <button type="button" class="install" id="install" hidden>App installieren</button>
+  </header>
+
+  <a class="alert" href="tel:112">
+    <span class="alert-text">Bei akuter Lebensgefahr wählen Sie den Euro-Notruf</span>
+    <span class="alert-number">112</span>
+  </a>
+
+  <ul class="grid">
+    <li>
+      <a class="card" style="--accent:#b3261e" href="tel:112">
+        <span class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="name">Euro-Notruf</span>
+        </span>
+        <span class="number">112</span>
+        <span class="hint">Akute Lebensgefahr · europaweit</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" style="--accent:#0b5394" href="tel:144">
+        <span class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M14 2h-4v8H2v4h8v8h4v-8h8v-4h-8z"/></svg></span>
+          <span class="name">Rettung</span>
+        </span>
+        <span class="number">144</span>
+        <span class="hint">Medizinischer Notfall, Verletzte</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" style="--accent:#c2410c" href="tel:122">
+        <span class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 2c.4 3 2.4 4.6 3.9 6.3A8.6 8.6 0 0 1 19.5 14a7.5 7.5 0 0 1-15 0c0-2.2 1-4.2 2.6-5.9.5 1 1.3 1.8 2.3 2.2C9.8 7.6 10.9 4.5 13.5 2z"/></svg></span>
+          <span class="name">Feuerwehr</span>
+        </span>
+        <span class="number">122</span>
+        <span class="hint">Brand, Unfall, technische Hilfe</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" style="--accent:#16365c" href="tel:133">
+        <span class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 3.5 5.6v6.2c0 4.6 3.4 8.1 8.5 10.2 5.1-2.1 8.5-5.6 8.5-10.2V5.6L12 2z"/></svg></span>
+          <span class="name">Polizei</span>
+        </span>
+        <span class="number">133</span>
+        <span class="hint">Gefahr für Personen, Straftaten</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" style="--accent:#156b3f" href="tel:+4314064343" data-long>
+        <span class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.2A2.5 2.5 0 0 0 7.4 21h9.2a2.5 2.5 0 0 0 2.2-3.8L14 8.5V3"/><path d="M7.7 15.5h8.6"/></svg></span>
+          <span class="name">VIZ – Giftnotruf</span>
+        </span>
+        <span class="number">01 406 43 43</span>
+        <span class="hint">Vergiftungsinformationszentrale · 24 h</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" style="--accent:#6a3fa0" href="tel:141">
+        <span class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <span class="name">Ärzte-Notdienst</span>
+        </span>
+        <span class="number">141</span>
+        <span class="hint">Arzt außerhalb der Ordinationszeiten</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer class="foot">
+    <p>Im Zweifel immer 112 wählen – der Euro-Notruf ist in ganz Europa kostenlos erreichbar.</p>
+    <p>Die Nummern funktionieren auch ohne Internetverbindung.</p>
+    <p id="install-hint" hidden>Tipp: Über das Browsermenü lässt sich die App zum Home-Bildschirm hinzufügen und startet dann im Vollbild.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+  var button = document.getElementById('install');
+  var hint = document.getElementById('install-hint');
+  var prompt = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (hint && !standalone && window.matchMedia('(pointer: coarse)').matches) {
+    var ios = /iPad|iPhone|iPod/.test(window.navigator.userAgent)
+      || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    // Only a phone shows a menu path for this; a desktop browser has no such entry.
+    hint.textContent = ios
+      ? 'Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ wählen – die App startet dann im Vollbild.'
+      : 'Tipp: Im Browsermenü „App installieren“ bzw. „Zum Startbildschirm hinzufügen“ wählen – die App startet dann im Vollbild.';
+    hint.hidden = false;
+  }
+  if (!button || standalone) return;
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    prompt = event;
+    button.hidden = false;
+  });
+  button.addEventListener('click', function () {
+    if (!prompt) return;
+    prompt.prompt();
+    prompt = null;
+    button.hidden = true;
+  });
+  window.addEventListener('appinstalled', function () {
+    prompt = null;
+    button.hidden = true;
+    if (hint) hint.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
